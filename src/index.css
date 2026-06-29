@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,400&family=VT323&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================
+   SISTEMA DE DISEÑO & VARIABLES GLOBALES
+   ========================================== */
+:root {
+  /* Paleta de colores */
+  --color-bg-left-start: #070919;
+  --color-bg-left-end: #17072b;
+  --color-warm-orange: #FF5A36;
+  --color-warm-red: #E6003A;
+  --color-warm-yellow: #FFD300;
+  
+  --color-sky-blue: #8ec3eb;
+  --color-sky-dark: #3a75a2;
+  --color-cream: #F4EFEA;
+  --color-charcoal: #111111;
+  --color-charcoal-muted: #555555;
+  
+  --color-cyan: #00f0ff;
+  --color-purple-logo: #6c22d6;
+
+  /* Tipografías */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-pixel: 'VT323', monospace;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Transiciones */
+  --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.2s ease;
+  
+  /* Sombras y Efectos */
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --border-glass: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ==========================================
+   RESET & ESTILOS BASE
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--color-bg-left-start);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-left-start);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyan);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition-fast);
+}
+
+/* Accesibilidad: Foco visible */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   ANIMACIONES & EFECTOS ESPECIALES
+   ========================================== */
+
+/* Animación de formas orgánicas (Lado Izquierdo) */
+@keyframes morphShape1 {
+  0% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%; transform: translate(10px, -20px) scale(1.05) rotate(120deg); }
+  66% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%; transform: translate(-15px, 15px) scale(0.95) rotate(240deg); }
+  100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: translate(0, 0) scale(1) rotate(360deg); }
+}
+
+@keyframes morphShape2 {
+  0% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%; transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: translate(-20px, 10px) scale(1.1) rotate(-180deg); }
+  100% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%; transform: translate(0, 0) scale(1) rotate(-360deg); }
+}
+
+/* Animación de Grano de Película Analógico */
+@keyframes grainAnimation {
+  0%, 100% { transform:translate(0, 0) }
+  10% { transform:translate(-5%, -10%) }
+  20% { transform:translate(-15%, 5%) }
+  30% { transform:translate(7%, -25%) }
+  40% { transform:translate(-5%, 25%) }
+  50% { transform:translate(-15%, 10%) }
+  60% { transform:translate(15%, 0%) }
+  70% { transform:translate(0%, 15%) }
+  80% { transform:translate(3%, 35%) }
+  90% { transform:translate(-10%, 10%) }
+}
+
+/* Animación Glitch Controlado */
+@keyframes glitchText {
+  0% { text-shadow: 2px -1px 0 rgba(0, 240, 255, 0.4), -2px 1px 0 rgba(230, 0, 58, 0.4); }
+  50% { text-shadow: -1px 2px 0 rgba(0, 240, 255, 0.5), 2px -2px 0 rgba(230, 0, 58, 0.5); }
+  100% { text-shadow: 2px -1px 0 rgba(0, 240, 255, 0.4), -2px 1px 0 rgba(230, 0, 58, 0.4); }
+}
+
+/* Utilidades */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: var(--border-glass);
+}
+
+.glitch-hover:hover {
+  animation: glitchText 0.3s infinite linear;
+}

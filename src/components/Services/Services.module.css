@@ -1,0 +1,157 @@
+.services {
+  padding: 100px 40px;
+  /* Fondo crema sólido del mismo color que el footer y header */
+  background-color: var(--color-cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.category {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--color-purple-logo);
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+  color: var(--color-charcoal);
+  letter-spacing: 1px;
+}
+
+.italicTitle {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-purple-logo);
+}
+
+.divider {
+  width: 60px;
+  height: 2.5px;
+  background-color: var(--color-charcoal);
+  margin: 24px auto 0;
+  border-radius: 2px;
+}
+
+/* Rejilla y Tarjetas */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.card {
+  /* Tarjetas blancas que resaltan sobre el fondo crema */
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.03);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  background: #ffffff;
+  border-color: var(--color-purple-logo);
+  box-shadow: 0 16px 36px rgba(108, 34, 214, 0.12);
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+
+/* Grano texturizado específico de tarjeta */
+.cardGrain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='card-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23card-noise)'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: rgba(17, 17, 17, 0.85);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.content {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: 12px;
+}
+
+.cardDesc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--color-charcoal-muted);
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.exploreBtn {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-purple-logo);
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: var(--transition-fast);
+}
+
+.exploreBtn:hover {
+  border-bottom-color: var(--color-purple-logo);
+  letter-spacing: 3px;
+  transform: translateX(4px);
+}

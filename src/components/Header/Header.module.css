@@ -1,0 +1,155 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  z-index: 100;
+  transition: var(--transition-smooth);
+  background-color: var(--color-cream);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  padding: 0 40px;
+}
+
+.headerScrolled {
+  height: 64px;
+  background-color: rgba(244, 239, 234, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Distribución Simétrica en 3 Columnas */
+.leftNav {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.centerBrand {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.rightNav {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  transition: var(--transition-fast);
+}
+
+.logoLink:hover .logo {
+  transform: rotate(15deg) scale(1.08);
+}
+
+.logoLink:hover .logoText {
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(108, 34, 214, 0.15);
+}
+
+.logoText {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  background: linear-gradient(270deg, var(--color-charcoal) 0%, var(--color-purple-logo) 45%, #6000c0 55%, var(--color-charcoal) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: var(--transition-smooth);
+  animation: shimmerGradient 5s linear infinite;
+}
+
+@keyframes shimmerGradient {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.navList, .navListRight {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navItem {
+  display: inline-flex;
+}
+
+.navLink {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--color-charcoal-muted);
+  position: relative;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-purple-logo);
+  transition: var(--transition-fast);
+}
+
+.navLink:hover {
+  color: var(--color-charcoal);
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .header {
+    padding: 0 20px;
+  }
+  
+  .navList, .navListRight {
+    gap: 16px;
+  }
+  
+  .navLink {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  
+  .logoText {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoText {
+    display: none; /* En pantallas muy angostas ocultamos el texto y dejamos solo el isotipo de play */
+  }
+}

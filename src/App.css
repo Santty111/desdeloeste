@@ -1,0 +1,44 @@
+/* App Layout Wrapper */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-cream); /* Fondo crema del footer en toda la web */
+}
+
+/* Interferencia Glitch en Pantalla Completa (Transición PLAY) */
+.screen-glitch-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s ease;
+}
+
+.screen-glitch-overlay.active {
+  opacity: 0.85;
+  pointer-events: all;
+  animation: staticGlitch 0.25s steps(2) infinite;
+}
+
+@keyframes staticGlitch {
+  0% {
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(230, 0, 58, 0.15) 100%),
+                repeating-linear-gradient(0deg, #111, #111 2px, #000 2px, #000 4px);
+  }
+  50% {
+    background: radial-gradient(circle, rgba(230, 0, 58, 0.15) 0%, rgba(0, 240, 255, 0.15) 100%),
+                repeating-linear-gradient(0deg, #000, #000 2px, #111 2px, #111 4px);
+  }
+  100% {
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(230, 0, 58, 0.15) 100%),
+                repeating-linear-gradient(0deg, #111, #111 2px, #000 2px, #000 4px);
+  }
+}

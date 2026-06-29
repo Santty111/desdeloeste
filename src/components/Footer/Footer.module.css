@@ -1,0 +1,134 @@
+.footer {
+  /* Fondo crema sólido del mismo color que el header y la sección de servicios */
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  padding: 80px 40px 40px;
+  position: relative;
+  z-index: 5;
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 1fr;
+  gap: 48px;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 576px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandTitle {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  color: var(--color-charcoal);
+}
+
+.visionText {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-charcoal-muted);
+}
+
+.columnTitle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  color: var(--color-charcoal);
+}
+
+.linksList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footerLink {
+  font-size: 14px;
+  color: var(--color-charcoal-muted);
+  transition: var(--transition-fast);
+}
+
+.footerLink:hover {
+  color: var(--color-purple-logo);
+  padding-left: 4px;
+}
+
+.address {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-charcoal-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.addressText {
+  color: var(--color-charcoal-muted);
+}
+
+/* Fila Inferior */
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+@media (max-width: 768px) {
+  .bottomBar {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+.copyright {
+  font-size: 13px;
+  color: var(--color-charcoal-muted);
+}
+
+.bottomLinks {
+  display: flex;
+  gap: 24px;
+}
+
+.bottomLink {
+  font-size: 13px;
+  color: var(--color-charcoal-muted);
+  transition: var(--transition-fast);
+}
+
+.bottomLink:hover {
+  color: var(--color-purple-logo);
+}
